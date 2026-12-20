@@ -132,7 +132,7 @@ def valid_phone(p):
         return False
     # Enforce valid Pakistan mobile prefixes (+92 30x - +92 35x)
     if digits.startswith("92"):
-        return bool(re.fullmatch(r"923[0-5]\d{8}", digits))
+        return bool(re.fullmatch(r"923[0-7]\d{8}", digits))
     return True
 
 
