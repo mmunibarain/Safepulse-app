@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseShield — Anti-Snatch &amp; Power-Off Shield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B1B3B',
+        'brand-navy-mid': '#1E3A5F',
+        'sos-crimson': '#DC2626',
+        'sos-crimson-bright': '#EF4444',
+        'safe-emerald': '#16A34A',
+        'light-primary': '#0B1B3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6EEF8',
+        'light-on-primary-container': '#0B1B3B',
+        'light-secondary': '#1E3A5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2EF',
+        'light-on-secondary-container': '#0B1B3B',
+        'light-surface': '#EEF2F7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E5EBF3',
+        'light-surface-container-high': '#DCE4EF',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-strong': '#0B1B3B',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#D8E2EF',
+        'light-sos': '#DC2626',
+        'light-on-sos': '#FFFFFF',
+        'light-sos-container': '#FEE2E2',
+        'light-on-sos-container': '#991B1B',
+        'light-safe': '#15803D',
+        'light-on-safe': '#FFFFFF',
+        'light-safe-container': '#DCFCE7',
+        'light-on-safe-container': '#14532D',
+        'light-warning': '#D97706',
+        'light-on-warning': '#2A2A2A',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#060C18',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#F8FAFC',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#060C18',
+        'dark-secondary-container': '#162A4A',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-surface': '#060C18',
+        'dark-surface-container': '#0F1C33',
+        'dark-surface-container-low': '#0B1528',
+        'dark-surface-container-high': '#162745',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-strong': '#FFFFFF',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-sos': '#DC2626',
+        'dark-on-sos': '#FFFFFF',
+        'dark-sos-container': '#450A0A',
+        'dark-on-sos-container': '#FECACA',
+        'dark-safe': '#16A34A',
+        'dark-on-safe': '#052E16',
+        'dark-safe-container': '#052E16',
+        'dark-on-safe-container': '#86EFAC',
+        'dark-warning': '#F59E0B',
+        'dark-on-warning': '#070F1F',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'sos-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'sos-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sos-pulse': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-enter { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-enter-delay-1 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 70ms both; }
+    .animate-enter-delay-2 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 140ms both; }
+    .animate-spin-slow { animation: spinSlow 2.4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-enter-delay-1, .animate-enter-delay-2, .animate-spin-slow { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md md:max-w-lg mx-auto bg-light-surface dark:bg-dark-surface flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Polished Global Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 px-page-margin pt-[max(12px,env(safe-area-inset-top))] pb-gutter-sm flex items-center justify-between gap-gutter-sm shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home_protection_dashboard/code.html" aria-label="Back to Home Dashboard" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shrink-0 shadow-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-none" data-design-text-token="title-md">Anti-Snatch Shield</h1>
+          <span id="shield-count-pill" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm self-start leading-none" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe-emerald" aria-hidden="true"></span>
+            <span id="shield-count-text">4 / 4 Armed</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shrink-0 shadow-sm transition-transform duration-state-change active:scale-95">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../emergency_onboarding_permissions/code.html" aria-label="Protection alerts" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shrink-0 shadow-sm transition-transform duration-state-change active:scale-95 relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-sos-crimson absolute top-2 right-2" aria-hidden="true"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-sm pb-32 flex flex-col gap-gutter-md">
+
+      <!-- Deep Navy Gradient Hero Security Score Card -->
+      <section aria-label="Shield Security Score" class="animate-enter relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-navy to-brand-navy-mid text-light-on-primary p-gutter-lg flex items-center gap-gutter-lg shadow-lg">
+        <!-- Donut Gauge -->
+        <div class="relative w-24 h-24 flex items-center justify-center shrink-0">
+          <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="8"></circle>
+            <circle id="shield-score-ring" cx="48" cy="48" r="38" fill="none" stroke="#16A34A" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="19.10" class="transition-all duration-300"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="shield-score-pct" class="font-mono text-headline-md text-light-on-primary leading-none tabular-nums" data-design-text-token="headline-md">92%</span>
+            <span class="font-label text-label-sm text-dark-primary leading-none mt-0.5" data-design-text-token="label-sm">Shielded</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full bg-dark-safe-container text-dark-on-safe-container font-label text-label-sm" data-design-text-token="label-sm">Stealth Active</span>
+            <span class="px-2 py-0.5 rounded-full bg-dark-surface-container-high/80 text-dark-on-surface-strong font-mono text-label-sm" data-design-text-token="label-sm">ACTION_SHUTDOWN</span>
+          </div>
+          <h2 class="font-title text-title-md text-light-on-primary leading-snug" data-design-text-token="title-md">Decoy &amp; Theft Guard</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant leading-snug" data-design-text-token="body-sm">
+            Blocks unauthorized power-off and streams 15s GPS beacons if snatched.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4 Elevated Tactile Protection Cards (No Hairline Dividers) -->
+      <section aria-label="Protection Sensors" class="animate-enter-delay-1 flex flex-col gap-gutter-sm">
+        <!-- Card 1 -->
+        <div class="shield-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-light-sos-container dark:bg-dark-sos-container text-light-on-sos-container dark:text-dark-on-sos-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">vibration</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Snatch-Jerk</span>
+                <span class="shield-badge px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm" data-design-text-token="label-sm">ARMED</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Detects &gt;3.2G pull &amp; rapid flee</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Snatch-Jerk and Speed-Spike" class="shield-toggle shrink-0 w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="shield-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bluetooth_searching</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Bluetooth Guard</span>
+                <span class="shield-badge px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm" data-design-text-token="label-sm">ARMED</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Alerts if watch separates &gt;12m</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Bluetooth Disconnect Alert" class="shield-toggle shrink-0 w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="shield-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">power_settings_new</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Fake Power-Off Decoy</span>
+                <span class="shield-badge px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm" data-design-text-token="label-sm">ARMED</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Shows pitch-black shutdown while SOS runs</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Fake Power-Off Decoy" class="shield-toggle shrink-0 w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+          </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="shield-card rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">cell_tower</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Last-Gasp Power Ping</span>
+                <span class="shield-badge px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm" data-design-text-token="label-sm">ARMED</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Fires GPS + cell tower SMS on hard power cut</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Last-Gasp Power Ping" class="shield-toggle shrink-0 w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Decoy Preview Widget -->
+      <section aria-label="Decoy Mode Preview" class="animate-enter-delay-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md shadow-sm flex items-center gap-gutter-md">
+        <!-- Mini Pitch-Black Phone Preview -->
+        <div class="w-24 h-36 rounded-lg bg-dark-surface border-2 border-dark-outline-variant p-2 flex flex-col items-center justify-center gap-2 shrink-0 shadow-md">
+          <div class="w-7 h-7 rounded-full border-2 border-dark-outline border-t-dark-on-surface-strong animate-spin-slow" aria-hidden="true"></div>
+          <span class="font-label text-label-sm text-dark-on-surface-strong text-center leading-tight" data-design-text-token="label-sm">Shutting Down...</span>
+        </div>
+
+        <!-- Live Telemetry Description -->
+        <div class="flex flex-col gap-gutter-sm min-w-0 flex-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm self-start" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe-emerald" aria-hidden="true"></span>
+            Background GPS Streaming
+          </span>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-snug" data-design-text-token="body-sm">
+            Thief sees a powered-off screen while PulseShield silently transmits live 15s coordinates to police &amp; family.
+          </p>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-label-sm text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="label-sm">15s Beacon</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high font-mono text-label-sm text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="label-sm">PIN Exit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Action Card: Test Decoy + Emergency Lock PIN Pill Input -->
+      <section aria-label="Decoy Test and Emergency PIN" class="animate-enter-delay-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="emergency-pin" class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="title-md">Emergency Lock PIN</label>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Required to exit Fake Power-Off Decoy screen.</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="emergency-pin" type="password" inputmode="numeric" maxlength="6" value="4829" placeholder="Enter 4–6 digit PIN" class="w-full min-h-[52px] pl-11 pr-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong border-0 font-mono text-mono-md focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+          <button id="save-pin-btn" type="button" class="min-h-[52px] px-gutter-lg rounded-full bg-gradient-to-b from-brand-navy-mid to-brand-navy text-light-on-primary font-label text-label-lg shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_rgba(11,27,59,0.28)] transition-transform duration-state-change active:scale-95">
+            Save
+          </button>
+        </div>
+        <p id="pin-status" hidden class="font-label text-label-sm text-light-safe dark:text-dark-on-safe-container" data-design-text-token="label-sm">Emergency Lock PIN updated.</p>
+
+        <button id="test-decoy-btn" type="button" class="min-h-[52px] w-full px-gutter-xl rounded-full bg-gradient-to-b from-sos-crimson to-light-on-sos-container text-light-on-sos inline-flex items-center justify-center gap-gutter-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_8px_18px_rgba(220,38,38,0.3)] transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility_off</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Test Decoy Screen</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Floating Rounded Pill Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] md:max-w-[480px] z-30 rounded-full bg-light-surface-container/95 dark:bg-dark-surface-container/95 px-gutter-sm py-1.5 shadow-[0_10px_30px_rgba(11,27,59,0.14)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] grid grid-cols-5 gap-1">
+      <a href="../home_protection_dashboard/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../live_tracking_responder_map/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+      </a>
+      <a href="../emergency_contacts_medical_id/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Contacts</span>
+      </a>
+      <a href="../anti_snatch_power_off_shield/code.html" aria-current="page" class="min-h-[44px] rounded-full bg-brand-navy text-light-on-primary dark:bg-brand-navy-mid dark:text-dark-on-surface-strong flex flex-col items-center justify-center gap-0.5 shadow-sm">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">security</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Shield</span>
+      </a>
+      <a href="../settings_earthquake_center/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Full-Screen Decoy Overlay -->
+    <div id="decoy-overlay" hidden class="fixed inset-0 z-50 bg-dark-surface text-dark-on-surface-strong flex flex-col items-center justify-center p-gutter-xl gap-gutter-lg">
+      <div class="w-14 h-14 rounded-full border-4 border-dark-outline border-t-dark-on-surface-strong animate-spin-slow" aria-hidden="true"></div>
+      <p class="font-headline text-headline-md text-center" data-design-text-token="headline-md">Shutting Down...</p>
+      <p class="font-body text-body-sm text-dark-on-surface-variant text-center max-w-xs" data-design-text-token="body-sm">
+        Decoy simulation active. Background GPS beacon running silently.
+      </p>
+      <button id="exit-decoy-btn" type="button" class="mt-4 min-h-[48px] px-gutter-xl rounded-full bg-dark-surface-container-high border border-dark-outline text-dark-on-surface-strong font-label text-label-lg transition-transform duration-state-change active:scale-95">
+        Exit Decoy Preview
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const shieldToggles = document.querySelectorAll('.shield-toggle');
+      const countText = document.getElementById('shield-count-text');
+      const scorePct = document.getElementById('shield-score-pct');
+      const scoreRing = document.getElementById('shield-score-ring');
+      const decoyOverlay = document.getElementById('decoy-overlay');
+      const testDecoyBtn = document.getElementById('test-decoy-btn');
+      const exitDecoyBtn = document.getElementById('exit-decoy-btn');
+      const savePinBtn = document.getElementById('save-pin-btn');
+      const pinStatus = document.getElementById('pin-status');
+
+      function applyTheme(mode) {
+        if (mode === 'dark') {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      }
+
+      try {
+        const saved = localStorage.getItem('pulseshield-theme');
+        if (saved) applyTheme(saved);
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const next = root.classList.contains('dark') ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem('pulseshield-theme', next); } catch (e) {}
+        });
+      }
+
+      function updateScore() {
+        const active = Array.from(shieldToggles).filter(t => t.getAttribute('aria-checked') === 'true').length;
+        const pct = Math.round((active / shieldToggles.length) * 92);
+        if (countText) countText.textContent = active + ' / 4 Armed';
+        if (scorePct) scorePct.textContent = pct + '%';
+        if (scoreRing) {
+          const c = 238.76;
+          scoreRing.style.strokeDashoffset = String(c - (pct / 100) * c);
+        }
+      }
+
+      shieldToggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isChecked = btn.getAttribute('aria-checked') === 'true';
+          const card = btn.closest('.shield-card');
+          const badge = card ? card.querySelector('.shield-badge') : null;
+          const dot = btn.querySelector('.toggle-dot');
+          btn.setAttribute('aria-checked', String(!isChecked));
+          if (isChecked) {
+            btn.classList.remove('bg-safe-emerald', 'justify-end');
+            btn.classList.add('bg-light-outline-variant', 'dark:bg-dark-outline-variant', 'justify-start');
+            if (dot) {
+              dot.classList.remove('bg-safe-emerald');
+              dot.classList.add('bg-light-outline', 'dark:bg-dark-outline');
+            }
+            if (badge) {
+              badge.classList.remove('bg-light-safe-container', 'dark:bg-dark-safe-container', 'text-light-on-safe-container', 'dark:text-dark-on-safe-container');
+              badge.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+              badge.textContent = 'PAUSED';
+            }
+          } else {
+            btn.classList.add('bg-safe-emerald', 'justify-end');
+            btn.classList.remove('bg-light-outline-variant', 'dark:bg-dark-outline-variant', 'justify-start');
+            if (dot) {
+              dot.classList.add('bg-safe-emerald');
+              dot.classList.remove('bg-light-outline', 'dark:bg-dark-outline');
+            }
+            if (badge) {
+              badge.classList.add('bg-light-safe-container', 'dark:bg-dark-safe-container', 'text-light-on-safe-container', 'dark:text-dark-on-safe-container');
+              badge.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+              badge.textContent = 'ARMED';
+            }
+          }
+          updateScore();
+        });
+      });
+
+      if (testDecoyBtn && decoyOverlay) {
+        testDecoyBtn.addEventListener('click', function () { decoyOverlay.removeAttribute('hidden'); });
+      }
+      if (exitDecoyBtn && decoyOverlay) {
+        exitDecoyBtn.addEventListener('click', function () { decoyOverlay.setAttribute('hidden', ''); });
+      }
+      if (savePinBtn && pinStatus) {
+        savePinBtn.addEventListener('click', function () {
+          pinStatus.removeAttribute('hidden');
+          setTimeout(function () { pinStatus.setAttribute('hidden', ''); }, 2200);
+        });
+      }
+    })();
+  </script>
+
+
+
+<script src="../app.js"></script>
+</body></html>

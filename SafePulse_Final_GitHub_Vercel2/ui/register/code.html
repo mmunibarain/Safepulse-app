@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseShield - Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B1B3B',
+        'brand-navy-mid': '#1E3A5F',
+        'sos-crimson': '#DC2626',
+        'sos-crimson-bright': '#EF4444',
+        'safe-emerald': '#16A34A',
+        'light-primary': '#0B1B3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6EEF8',
+        'light-on-primary-container': '#0B1B3B',
+        'light-secondary': '#1E3A5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2EF',
+        'light-on-secondary-container': '#0B1B3B',
+        'light-surface': '#EEF2F7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E5EBF3',
+        'light-surface-container-high': '#DCE4EF',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-strong': '#0B1B3B',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#D8E2EF',
+        'light-sos': '#DC2626',
+        'light-on-sos': '#FFFFFF',
+        'light-sos-container': '#FEE2E2',
+        'light-on-sos-container': '#991B1B',
+        'light-safe': '#15803D',
+        'light-on-safe': '#FFFFFF',
+        'light-safe-container': '#DCFCE7',
+        'light-on-safe-container': '#14532D',
+        'light-warning': '#D97706',
+        'light-on-warning': '#2A2A2A',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#060C18',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#F8FAFC',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#060C18',
+        'dark-secondary-container': '#162A4A',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-surface': '#060C18',
+        'dark-surface-container': '#0F1C33',
+        'dark-surface-container-low': '#0B1528',
+        'dark-surface-container-high': '#162745',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-strong': '#FFFFFF',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-sos': '#DC2626',
+        'dark-on-sos': '#FFFFFF',
+        'dark-sos-container': '#450A0A',
+        'dark-on-sos-container': '#FECACA',
+        'dark-safe': '#16A34A',
+        'dark-on-safe': '#052E16',
+        'dark-safe-container': '#052E16',
+        'dark-on-safe-container': '#86EFAC',
+        'dark-warning': '#F59E0B',
+        'dark-on-warning': '#070F1F',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'sos-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'sos-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sos-pulse': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-enter-delay-1 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 80ms both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-enter-delay-1 { animation: none !important; }
+    }
+  </style>
+  <style>
+    .sp-tab-on { background: linear-gradient(180deg, #1e3a8a, #0b1f4d); color: #fff !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+<script>try{if(localStorage.getItem('pulseshield-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<div class="min-h-screen w-full max-w-md md:max-w-lg mx-auto flex flex-col">
+  <header class="bg-gradient-to-br from-brand-navy to-brand-navy-mid text-light-on-primary px-page-margin pt-[max(24px,env(safe-area-inset-top))] pb-gutter-lg rounded-b-xl shadow-lg">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield</span>
+      <h1 class="font-headline text-headline-md">PulseShield</h1>
+    </div>
+    <p class="font-body text-body-md mt-2 opacity-90">Apna account banayein. Emergency mein aap ka naam, number aur live location aap ke apne logon ko jayegi.</p>
+  </header>
+  <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md pb-[max(24px,env(safe-area-inset-bottom))]">
+    <div role="tablist" class="flex rounded-full bg-light-surface-container dark:bg-dark-surface-container p-1">
+      <button id="tab-reg" type="button" role="tab" class="flex-1 min-h-[44px] rounded-full font-label text-label-lg">Naya account</button>
+      <button id="tab-log" type="button" role="tab" class="flex-1 min-h-[44px] rounded-full font-label text-label-lg">Login</button>
+    </div>
+    <p id="form-error" role="alert" hidden class="rounded-xl bg-red-100 text-red-800 px-4 py-3 font-body text-body-md"></p>
+
+    <form id="reg-form" class="flex flex-col gap-gutter-sm" autocomplete="on">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Poora naam</span><input id="reg-name" type="text" placeholder="Aap ka naam" required autocomplete="name" minlength="2" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <input id="reg-website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Mobile number (OTP verification required)</span>
+        <div class="flex gap-2">
+          <input id="reg-phone" type="tel" placeholder="0300 4829173" required autocomplete="tel" inputmode="tel" class="flex-1 min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid">
+          <button id="send-otp-btn" type="button" class="px-4 min-h-[48px] rounded-full bg-brand-navy text-light-on-primary font-label text-label-sm whitespace-nowrap disabled:opacity-60">Send OTP</button>
+        </div>
+      </div>
+      <p id="otp-info" hidden class="rounded-xl bg-emerald-100 text-emerald-900 px-4 py-2 font-body text-body-sm"></p>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">6-digit OTP code</span><input id="reg-otp" type="text" placeholder="123456" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">4 ankon ka PIN (login ke liye)</span><input id="reg-pin" type="password" placeholder="****" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Blood type (optional)</span>
+        <select id="reg-blood" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"><option value="">Pata nahi / baad mein</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="AB+">AB+</option><option value="AB-">AB-</option><option value="O+">O+</option><option value="O-">O-</option></select></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Allergies / bimari (optional)</span><input id="reg-allergies" type="text" placeholder="Jaise Penicillin"   class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <h2 class="font-headline text-title-md mt-gutter-sm">Pehla emergency contact</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant -mt-2">Emergency mein sab se pehle isi ko aap ki location SMS hogi.</p>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Contact ka naam</span><input id="reg-c-name" type="text" placeholder="Jaise Ammi / Bhai" required  class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Contact ka mobile number</span><input id="reg-c-phone" type="tel" placeholder="0321 1234567" required inputmode="tel" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Rishta</span><input id="reg-c-rel" type="text" placeholder="Maa, Bhai, Dost..."   class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <button id="reg-submit" type="submit" class="w-full min-h-[52px] rounded-full bg-gradient-to-b from-brand-navy-mid to-brand-navy text-light-on-primary font-label text-label-lg shadow-md disabled:opacity-60 mt-gutter-sm">Account banayein</button>
+      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">PIN yaad rakhein. Dusre phone par isi number aur PIN se login hoga.</p>
+    </form>
+
+    <form id="log-form" hidden class="flex flex-col gap-gutter-sm">
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">Mobile number</span><input id="log-phone" type="tel" placeholder="0300 1234567" required autocomplete="tel" inputmode="tel" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-2">PIN</span><input id="log-pin" type="password" placeholder="****" required inputmode="numeric" maxlength="4" autocomplete="current-password" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-strong dark:text-dark-on-surface-strong font-body text-body-md outline-none focus:ring-2 focus:ring-brand-navy-mid"></label>
+      <button id="log-submit" type="submit" class="w-full min-h-[52px] rounded-full bg-gradient-to-b from-brand-navy-mid to-brand-navy text-light-on-primary font-label text-label-lg shadow-md disabled:opacity-60">Login</button>
+    </form>
+  </main>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

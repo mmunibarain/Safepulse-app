@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseShield — Emergency Contacts &amp; Medical ID</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B1B3B',
+        'brand-navy-mid': '#1E3A5F',
+        'sos-crimson': '#DC2626',
+        'sos-crimson-bright': '#EF4444',
+        'safe-emerald': '#16A34A',
+        'light-primary': '#0B1B3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6EEF8',
+        'light-on-primary-container': '#0B1B3B',
+        'light-secondary': '#1E3A5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2EF',
+        'light-on-secondary-container': '#0B1B3B',
+        'light-surface': '#EEF2F7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E5EBF3',
+        'light-surface-container-high': '#DCE4EF',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-strong': '#0B1B3B',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#D8E2EF',
+        'light-sos': '#DC2626',
+        'light-on-sos': '#FFFFFF',
+        'light-sos-container': '#FEE2E2',
+        'light-on-sos-container': '#991B1B',
+        'light-safe': '#15803D',
+        'light-on-safe': '#FFFFFF',
+        'light-safe-container': '#DCFCE7',
+        'light-on-safe-container': '#14532D',
+        'light-warning': '#D97706',
+        'light-on-warning': '#2A2A2A',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#060C18',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#F8FAFC',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#060C18',
+        'dark-secondary-container': '#162A4A',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-surface': '#060C18',
+        'dark-surface-container': '#0F1C33',
+        'dark-surface-container-low': '#0B1528',
+        'dark-surface-container-high': '#162745',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-strong': '#FFFFFF',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-sos': '#DC2626',
+        'dark-on-sos': '#FFFFFF',
+        'dark-sos-container': '#450A0A',
+        'dark-on-sos-container': '#FECACA',
+        'dark-safe': '#16A34A',
+        'dark-on-safe': '#052E16',
+        'dark-safe-container': '#052E16',
+        'dark-on-safe-container': '#86EFAC',
+        'dark-warning': '#F59E0B',
+        'dark-on-warning': '#070F1F',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'sos-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'sos-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sos-pulse': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-enter-delay-1 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 70ms both; }
+    .animate-enter-delay-2 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 140ms both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-enter-delay-1, .animate-enter-delay-2 { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md md:max-w-lg mx-auto bg-light-surface dark:bg-dark-surface flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Polished Global Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 px-page-margin pt-[max(12px,env(safe-area-inset-top))] pb-gutter-sm flex items-center justify-between gap-gutter-sm shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home_protection_dashboard/code.html" aria-label="Back to Home Dashboard" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shrink-0 shadow-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-0.5">
+          <h1 class="font-headline text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-none" data-design-text-token="title-md">Contacts &amp; Medical ID</h1>
+          <span id="contacts-count-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container font-label text-label-sm self-start leading-none" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe-emerald" aria-hidden="true"></span>
+            <span id="contacts-count-text">3 Trusted · O+</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shrink-0 shadow-sm transition-transform duration-state-change active:scale-95">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../emergency_onboarding_permissions/code.html" aria-label="Protection alerts" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shrink-0 shadow-sm transition-transform duration-state-change active:scale-95 relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-sos-crimson absolute top-2 right-2" aria-hidden="true"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-sm pb-32 flex flex-col gap-gutter-md">
+
+      <!-- Digital Medical ID Hero Card (Credit-Card Style Deep Navy Gradient) -->
+      <section aria-label="Digital Medical ID" class="animate-enter relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-navy to-brand-navy-mid text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-dark-primary uppercase tracking-wider" data-design-text-token="label-sm">Emergency Medical ID</span>
+            <h2 class="font-headline text-headline-md text-light-on-primary leading-tight" data-design-text-token="headline-md">Ayesha Khan</h2>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Islamabad · Verified Responder Card</span>
+          </div>
+
+          <!-- Inline SVG Emergency QR Preview -->
+          <div class="w-14 h-14 rounded-lg bg-light-surface-container p-1.5 shrink-0 shadow-md flex items-center justify-center" aria-label="Emergency Medical QR Code">
+            <svg class="w-full h-full" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="10" height="10" rx="1.5" stroke="#0B1B3B" stroke-width="2.5"></rect>
+              <rect x="5.5" y="5.5" width="3" height="3" fill="#0B1B3B"></rect>
+              <rect x="24" y="2" width="10" height="10" rx="1.5" stroke="#0B1B3B" stroke-width="2.5"></rect>
+              <rect x="27.5" y="5.5" width="3" height="3" fill="#0B1B3B"></rect>
+              <rect x="2" y="24" width="10" height="10" rx="1.5" stroke="#0B1B3B" stroke-width="2.5"></rect>
+              <rect x="5.5" y="27.5" width="3" height="3" fill="#0B1B3B"></rect>
+              <rect x="16" y="4" width="4" height="4" fill="#DC2626"></rect>
+              <rect x="16" y="12" width="4" height="4" fill="#0B1B3B"></rect>
+              <rect x="16" y="20" width="6" height="4" fill="#0B1B3B"></rect>
+              <rect x="26" y="16" width="8" height="4" fill="#0B1B3B"></rect>
+              <rect x="24" y="26" width="4" height="8" fill="#0B1B3B"></rect>
+              <rect x="30" y="26" width="4" height="4" fill="#DC2626"></rect>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 Medical Data Chips -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded-lg bg-dark-surface-container-high/80 p-gutter-sm flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Blood Type</span>
+              <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">O+ Positive</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-sos-crimson text-light-on-sos font-mono text-label-sm" data-design-text-token="label-sm">O+</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-high/80 p-gutter-sm flex flex-col">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Allergies</span>
+            <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Penicillin</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-high/80 p-gutter-sm flex flex-col">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Conditions</span>
+            <span class="font-title text-title-md text-light-on-primary" data-design-text-token="title-md">Mild Asthma</span>
+          </div>
+
+          <div class="rounded-lg bg-dark-surface-container-high/80 p-gutter-sm flex flex-col">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Organ Donor</span>
+            <span class="font-title text-title-md text-dark-on-safe-container" data-design-text-token="title-md">Registered</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trusted Contacts List (Separate Elevated Cards) -->
+      <section aria-label="Trusted Contacts" class="animate-enter-delay-1 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="title-md">Trusted Circle</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Auto-notified on SOS</span>
+        </div>
+
+        <div id="contacts-list" class="flex flex-col gap-gutter-sm">
+          <!-- Contact 1 -->
+          <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-brand-navy dark:bg-brand-navy-mid text-light-on-primary flex items-center justify-center shrink-0 font-title text-title-md">
+                AK
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Amir Khan</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Spouse</span>
+                </div>
+                <span class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">+92 300 555 0142 · SMS</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="tel:+923005550142" aria-label="Call Amir Khan" class="w-10 h-10 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact 2 -->
+          <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0 font-title text-title-md">
+                ZK
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Zainab Tariq</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Sister</span>
+                </div>
+                <span class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">+92 321 555 0198 · Live Map</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="tel:+923215550198" aria-label="Call Zainab Tariq" class="w-10 h-10 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact 3 -->
+          <div class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-11 h-11 rounded-full bg-light-sos-container dark:bg-dark-sos-container text-light-on-sos-container dark:text-dark-on-sos-container flex items-center justify-center shrink-0 font-title text-title-md">
+                Dr
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Dr. Bilal Ahmed</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-sos-container dark:bg-dark-sos-container text-light-on-sos-container dark:text-dark-on-sos-container font-label text-label-sm" data-design-text-token="label-sm">Doctor</span>
+                </div>
+                <span class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">+92 333 555 0114 · Medical ID</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a href="tel:+923335550114" aria-label="Call Dr. Bilal Ahmed" class="w-10 h-10 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Add Trusted Contact Pill Button -->
+        <button id="open-add-modal-btn" type="button" class="min-h-[52px] w-full px-gutter-xl rounded-full bg-gradient-to-b from-brand-navy-mid to-brand-navy text-light-on-primary inline-flex items-center justify-center gap-gutter-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_rgba(11,27,59,0.28)] transition-transform duration-state-change active:scale-[0.98]">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">+ Add Trusted Contact</span>
+        </button>
+      </section>
+
+      <section aria-label="Emergency Services" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong">Emergency Services</h2>
+        <div class="flex items-center justify-between gap-3 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-sm">
+          <span class="font-label text-body-md text-light-on-surface-strong dark:text-dark-on-surface-strong">Police</span>
+          <span class="font-mono text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">15 · Nearest station</span>
+        </div>
+        <div class="flex items-center justify-between gap-3 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-sm">
+          <span class="font-label text-body-md text-light-on-surface-strong dark:text-dark-on-surface-strong">Ambulance</span>
+          <span class="font-mono text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Rescue 1122</span>
+        </div>
+      </section>
+
+      <!-- Test Alert SMS Preview Card -->
+      <section aria-label="Send Test Alert SMS" class="animate-enter-delay-2 rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">sms</span>
+            <h2 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="title-md">Send Test Alert SMS</h2>
+          </div>
+          <button id="send-test-sms-btn" type="button" class="min-h-[44px] px-gutter-md rounded-full bg-gradient-to-b from-light-safe to-light-on-safe-container text-light-on-safe font-label text-label-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_14px_rgba(21,128,61,0.28)] transition-transform duration-state-change active:scale-95">
+            Send Test
+          </button>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-md">
+          <p class="font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed" data-design-text-token="body-sm">
+            “SOS! Ayesha needs help at 33.7294° N, 73.0931° E (F-6 Markaz). Blood: O+. Battery: 84%.”
+          </p>
+        </div>
+        <p id="sms-sent-toast" hidden class="font-label text-label-sm text-light-safe dark:text-dark-on-safe-container" data-design-text-token="label-sm">
+          Test SMS queued to 3 trusted contacts (no emergency dispatched).
+        </p>
+      </section>
+    </main>
+
+    <!-- Add Contact Pill-Input Modal -->
+    <div id="add-contact-modal" hidden class="fixed inset-0 z-50 bg-brand-navy/60 flex items-end sm:items-center justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-md text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="headline-md">Add Trusted Contact</h3>
+          <button id="close-add-modal-btn" type="button" aria-label="Close modal" class="w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="add-contact-form" class="flex flex-col gap-gutter-sm" novalidate>
+          <div>
+            <label for="contact-name" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Full Name</label>
+            <input id="contact-name" type="text" placeholder="e.g. Tariq Mahmood" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong border-0 font-body text-body-md focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+          <div>
+            <label for="contact-phone" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Phone Number</label>
+            <input id="contact-phone" type="tel" placeholder="+92 300 000 0000" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong border-0 font-mono text-mono-md focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+          <div>
+            <label for="contact-relation" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Relationship</label>
+            <input id="contact-relation" type="text" placeholder="e.g. Brother" class="w-full min-h-[48px] px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong border-0 font-body text-body-md focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+          <p id="modal-error" hidden class="font-label text-label-sm text-light-sos dark:text-sos-crimson-bright" data-design-text-token="label-sm">Please enter both a valid name and phone number.</p>
+          <button type="submit" class="mt-1 min-h-[52px] w-full rounded-full bg-gradient-to-b from-brand-navy-mid to-brand-navy text-light-on-primary font-label text-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_18px_rgba(11,27,59,0.28)]">
+            Save Contact
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Rounded Pill Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] md:max-w-[480px] z-30 rounded-full bg-light-surface-container/95 dark:bg-dark-surface-container/95 px-gutter-sm py-1.5 shadow-[0_10px_30px_rgba(11,27,59,0.14)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] grid grid-cols-5 gap-1">
+      <a href="../home_protection_dashboard/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../live_tracking_responder_map/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+      </a>
+      <a href="../emergency_contacts_medical_id/code.html" aria-current="page" class="min-h-[44px] rounded-full bg-brand-navy text-light-on-primary dark:bg-brand-navy-mid dark:text-dark-on-surface-strong flex flex-col items-center justify-center gap-0.5 shadow-sm">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Contacts</span>
+      </a>
+      <a href="../anti_snatch_power_off_shield/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">security</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Shield</span>
+      </a>
+      <a href="../settings_earthquake_center/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const openModalBtn = document.getElementById('open-add-modal-btn');
+      const closeModalBtn = document.getElementById('close-add-modal-btn');
+      const modal = document.getElementById('add-contact-modal');
+      const form = document.getElementById('add-contact-form');
+      const modalError = document.getElementById('modal-error');
+      const contactsList = document.getElementById('contacts-list');
+      const countText = document.getElementById('contacts-count-text');
+      const testSmsBtn = document.getElementById('send-test-sms-btn');
+      const smsToast = document.getElementById('sms-sent-toast');
+
+      function applyTheme(mode) {
+        if (mode === 'dark') {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      }
+
+      try {
+        const saved = localStorage.getItem('pulseshield-theme');
+        if (saved) applyTheme(saved);
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const next = root.classList.contains('dark') ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem('pulseshield-theme', next); } catch (e) {}
+        });
+      }
+
+      if (openModalBtn && modal) {
+        openModalBtn.addEventListener('click', function () {
+          if (modalError) modalError.setAttribute('hidden', '');
+          modal.removeAttribute('hidden');
+        });
+      }
+      if (closeModalBtn && modal) {
+        closeModalBtn.addEventListener('click', function () { modal.setAttribute('hidden', ''); });
+      }
+
+      if (form && contactsList) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('contact-name');
+          const phoneInput = document.getElementById('contact-phone');
+          const relInput = document.getElementById('contact-relation');
+          const name = nameInput ? nameInput.value.trim() : '';
+          const phone = phoneInput ? phoneInput.value.trim() : '';
+          const rel = relInput && relInput.value.trim() ? relInput.value.trim() : 'Trusted';
+
+          if (!name || phone.length < 7) {
+            if (modalError) modalError.removeAttribute('hidden');
+            if (nameInput && !name) nameInput.classList.add('ring-2', 'ring-sos-crimson');
+            if (phoneInput && phone.length < 7) phoneInput.classList.add('ring-2', 'ring-sos-crimson');
+            return;
+          }
+
+          if (modalError) modalError.setAttribute('hidden', '');
+          const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm';
+          card.innerHTML =
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<div class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0 font-title text-title-md">' + initials + '</div>' +
+              '<div class="flex flex-col gap-0.5 min-w-0">' +
+                '<div class="flex items-center gap-gutter-xs flex-wrap">' +
+                  '<span class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug">' + name + '</span>' +
+                  '<span class="px-2 py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">' + rel + '</span>' +
+                '</div>' +
+                '<span class="font-mono text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + phone + ' · SMS + Live Map</span>' +
+              '</div>' +
+            '</div>' +
+            '<a href="tel:' + phone + '" aria-label="Call ' + name + '" class="w-10 h-10 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container inline-flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>' +
+            '</a>';
+          contactsList.appendChild(card);
+          if (countText) countText.textContent = contactsList.children.length + ' Trusted · O+';
+          form.reset();
+          if (modal) modal.setAttribute('hidden', '');
+        });
+      }
+
+      if (testSmsBtn && smsToast) {
+        testSmsBtn.addEventListener('click', function () {
+          smsToast.removeAttribute('hidden');
+          setTimeout(function () { smsToast.setAttribute('hidden', ''); }, 2600);
+        });
+      }
+    })();
+  </script>
+
+
+
+<script src="../app.js"></script>
+</body></html>

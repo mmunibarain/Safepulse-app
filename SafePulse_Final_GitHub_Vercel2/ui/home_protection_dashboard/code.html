@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseShield — Home Protection Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B1B3B',
+        'brand-navy-mid': '#1E3A5F',
+        'sos-crimson': '#DC2626',
+        'sos-crimson-bright': '#EF4444',
+        'safe-emerald': '#16A34A',
+        'light-primary': '#0B1B3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6EEF8',
+        'light-on-primary-container': '#0B1B3B',
+        'light-secondary': '#1E3A5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2EF',
+        'light-on-secondary-container': '#0B1B3B',
+        'light-surface': '#EEF2F7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-low': '#E5EBF3',
+        'light-surface-container-high': '#DCE4EF',
+        'light-on-surface': '#1F2937',
+        'light-on-surface-strong': '#0B1B3B',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#94A3B8',
+        'light-outline-variant': '#D8E2EF',
+        'light-sos': '#DC2626',
+        'light-on-sos': '#FFFFFF',
+        'light-sos-container': '#FEE2E2',
+        'light-on-sos-container': '#991B1B',
+        'light-safe': '#15803D',
+        'light-on-safe': '#FFFFFF',
+        'light-safe-container': '#DCFCE7',
+        'light-on-safe-container': '#14532D',
+        'light-warning': '#D97706',
+        'light-on-warning': '#2A2A2A',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#78350F',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#060C18',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#F8FAFC',
+        'dark-secondary': '#60A5FA',
+        'dark-on-secondary': '#060C18',
+        'dark-secondary-container': '#162A4A',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-surface': '#060C18',
+        'dark-surface-container': '#0F1C33',
+        'dark-surface-container-low': '#0B1528',
+        'dark-surface-container-high': '#162745',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-strong': '#FFFFFF',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#475569',
+        'dark-outline-variant': '#1E3A5F',
+        'dark-sos': '#DC2626',
+        'dark-on-sos': '#FFFFFF',
+        'dark-sos-container': '#450A0A',
+        'dark-on-sos-container': '#FECACA',
+        'dark-safe': '#16A34A',
+        'dark-on-safe': '#052E16',
+        'dark-safe-container': '#052E16',
+        'dark-on-safe-container': '#86EFAC',
+        'dark-warning': '#F59E0B',
+        'dark-on-warning': '#070F1F',
+        'dark-warning-container': '#451A03',
+        'dark-on-warning-container': '#FDE68A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'sos-pulse': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'sos-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sos-pulse': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes sosRipple {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      75% { transform: scale(1.26); opacity: 0; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .animate-sos-ripple { animation: sosRipple 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .animate-sos-ripple-delayed { animation: sosRipple 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite; }
+    .wave-1 { animation: wavePulse 0.8s ease-in-out infinite; }
+    .wave-2 { animation: wavePulse 0.8s ease-in-out 0.2s infinite; }
+    .wave-3 { animation: wavePulse 0.8s ease-in-out 0.4s infinite; }
+    .animate-enter { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
+    .animate-enter-delay-1 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 70ms both; }
+    .animate-enter-delay-2 { animation: fadeSlideUp 0.35s cubic-bezier(0.2, 0, 0, 1) 140ms both; }
+    .animate-status-dot { animation: statusPulse 2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-sos-ripple, .animate-sos-ripple-delayed, .wave-1, .wave-2, .wave-3, .animate-enter, .animate-enter-delay-1, .animate-enter-delay-2, .animate-status-dot { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md md:max-w-lg mx-auto bg-light-surface dark:bg-dark-surface flex flex-col justify-between relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Polished Global Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 px-page-margin pt-[max(12px,env(safe-area-inset-top))] pb-gutter-sm flex items-center justify-between gap-gutter-sm shadow-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-brand-navy-mid to-brand-navy flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_14px_rgba(11,27,59,0.25)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.6 12 23C16.6 21.6 20 16.8 20 11.5V5.5L12 2Z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M7.5 12.5H10L11.5 9.5L13 15L14.5 12.5H16.5" stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-headline text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-none tracking-tight" data-design-text-token="title-md">PulseShield</span>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container self-start">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe-emerald animate-status-dot" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-light-on-safe-container dark:text-dark-on-safe-container leading-none" data-design-text-token="label-sm">Protected</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shadow-sm transition-transform duration-state-change active:scale-95">
+          <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../emergency_onboarding_permissions/code.html" aria-label="Protection permissions and alerts" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shadow-sm transition-transform duration-state-change active:scale-95 relative">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span class="w-2 h-2 rounded-full bg-sos-crimson absolute top-2 right-2" aria-hidden="true"></span>
+        </a>
+        <a href="../loading_navigation_transition/code.html" aria-label="Sync status and profile" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-strong dark:text-dark-on-surface-strong inline-flex items-center justify-center shadow-sm transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 px-page-margin pt-gutter-sm pb-32 flex flex-col gap-gutter-md">
+
+      <!-- Hero SOS Stage (Deep Navy Card with Crimson Radial Glow) -->
+      <section aria-label="Emergency SOS Trigger" class="animate-enter relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-navy to-brand-navy-mid text-light-on-primary p-gutter-lg flex flex-col items-center gap-gutter-md shadow-lg">
+        <!-- Soft Crimson Radial Glow -->
+        <div class="w-56 h-56 rounded-full bg-sos-crimson/20 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Live Audio-Wave Pill -->
+        <button id="voice-trigger-pill" type="button" onclick="const active = this.getAttribute(&#39;aria-pressed&#39;) === &#39;true&#39;; this.setAttribute(&#39;aria-pressed&#39;, String(!active)); const label = this.querySelector(&#39;#voice-trigger-label&#39;); if (label) label.textContent = !active ? &#39;Listening · “Help Me” Armed&#39; : &#39;Say “Help Me” or Shake 3×&#39;;" aria-pressed="false" class="relative z-10 inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-surface-container-high/80 text-dark-on-surface-strong transition-transform duration-state-change active:scale-95">
+          <div class="flex items-center gap-0.5 h-3.5" aria-hidden="true">
+            <span class="w-0.5 h-2.5 rounded-full bg-safe-emerald wave-1"></span>
+            <span class="w-0.5 h-3.5 rounded-full bg-safe-emerald wave-2"></span>
+            <span class="w-0.5 h-2 rounded-full bg-safe-emerald wave-3"></span>
+          </div>
+          <span id="voice-trigger-label" class="font-label text-label-sm" data-design-text-token="label-sm">Say “Help Me” or Shake 3×</span>
+        </button>
+
+        <!-- 3D-Elevated Pulsing SOS Button -->
+        <div class="relative z-10 flex items-center justify-center w-44 h-44">
+          <span class="absolute inset-0 rounded-full border border-sos-crimson-bright/45 animate-sos-ripple pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute inset-3 rounded-full border border-sos-crimson-bright/30 animate-sos-ripple-delayed pointer-events-none" aria-hidden="true"></span>
+          <a href="../active_alert_15s_countdown/code.html" id="sos-trigger-btn" role="button" aria-label="Hold for SOS Emergency Alert" class="relative z-10 w-36 h-36 rounded-full bg-gradient-to-b from-sos-crimson to-light-on-sos-container text-light-on-sos flex flex-col items-center justify-center gap-1 ring-4 ring-sos-crimson/35 shadow-xl transition-transform duration-state-change hover:scale-[1.04] active:scale-95">
+            <span class="material-symbols-outlined text-display-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emergency_share</span>
+            <span class="font-headline text-title-md tracking-tight leading-none" data-design-text-token="title-md">HOLD FOR SOS</span>
+            <span class="font-label text-label-sm leading-none" data-design-text-token="label-sm">2s Instant Dispatch</span>
+          </a>
+        </div>
+
+        <!-- Bottom Action Pills -->
+        <div class="relative z-10 w-full grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="const t = document.getElementById(&#39;safe-toast&#39;); if(t){ t.removeAttribute(&#39;hidden&#39;); setTimeout(() =&gt; t.setAttribute(&#39;hidden&#39;,&#39;&#39;), 2400); }" class="min-h-[52px] px-gutter-md rounded-full bg-gradient-to-b from-light-safe to-light-on-safe-container text-light-on-safe inline-flex items-center justify-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_18px_rgba(21,128,61,0.3)] transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Check-In Safe</span>
+          </button>
+          <a href="../active_alert_15s_countdown/code.html" class="min-h-[52px] px-gutter-md rounded-full bg-dark-surface-container-high text-dark-on-surface-strong border border-dark-outline inline-flex items-center justify-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Quick Test</span>
+          </a>
+        </div>
+
+        <!-- Status Toast Pill (hidden by default) -->
+        <div id="safe-toast" hidden role="status" class="relative z-10 inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-dark-safe-container text-dark-on-safe-container shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-safe-emerald text-light-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Safe status pinged to 3 contacts</span>
+        </div>
+      </section>
+
+      <!-- Compact Live Telemetry Strip (Mini Vector Map + Live Metrics) -->
+      <article aria-label="Live Location Telemetry" class="animate-enter-delay-1 rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-stretch gap-gutter-md shadow-sm">
+        <!-- Mini Vector Map Thumbnail -->
+        <a href="../live_tracking_responder_map/code.html" aria-label="Open Live Responder Map" class="relative w-28 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden shrink-0 flex items-center justify-center">
+          <svg class="w-full h-full" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+            <rect x="8" y="8" width="32" height="20" rx="4" fill="#16A34A" fill-opacity="0.14"></rect>
+            <path d="M0 36H112M0 74H112M36 0V112M76 0V112" stroke="currentColor" stroke-width="1" class="text-light-outline-variant dark:text-dark-outline-variant"></path>
+            <path d="M-4 44L116 70" stroke="currentColor" stroke-width="5" class="text-light-surface-container dark:text-dark-surface-container-high"></path>
+            <path d="M44 -4L66 116" stroke="currentColor" stroke-width="4" class="text-light-surface-container dark:text-dark-surface-container-high"></path>
+            <circle cx="56" cy="56" r="18" fill="#DC2626" fill-opacity="0.16"></circle>
+            <circle cx="56" cy="56" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+          <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-brand-navy text-light-on-primary font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">±4m</span>
+        </a>
+
+        <!-- Stacked Live Metrics -->
+        <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong truncate" data-design-text-token="title-md">Sector F-7/2, Islamabad</h2>
+            <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">33.7215° N, 73.0433° E</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-light-on-safe-container dark:text-dark-on-safe-container">
+              <span class="w-2 h-2 rounded-full bg-safe-emerald" aria-hidden="true"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Offline SMS Ready</span>
+            </div>
+            <div class="inline-flex items-center gap-1">
+              <svg class="w-6 h-6 -rotate-90" viewBox="0 0 28 28" aria-hidden="true">
+                <circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="3" class="text-light-outline-variant dark:text-dark-outline-variant"></circle>
+                <circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="62.83" stroke-dashoffset="10.05" class="text-safe-emerald"></circle>
+              </svg>
+              <span class="font-mono text-mono-md text-light-on-surface-strong dark:text-dark-on-surface-strong tabular-nums" data-design-text-token="mono-md">84%</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Automated Sensors (2x2 Tactile Cards) -->
+      <section aria-label="Automated Sensors" class="animate-enter-delay-2 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong" data-design-text-token="title-md">Automated Sensors</h2>
+          <span id="armed-count" class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-safe-container dark:bg-dark-safe-container font-label text-label-sm text-light-on-safe-container dark:text-dark-on-safe-container tabular-nums" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-safe-emerald animate-status-dot" aria-hidden="true"></span>
+            <span id="armed-count-text">4 / 4 Armed</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 min-[340px]:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Sensor 1 -->
+          <div class="sensor-card h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">car_crash</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Accident Detection" class="sensor-toggle w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change active:scale-95">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Accident</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Impact &amp; G-force</p>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="sensor-pill px-gutter-sm py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container font-label text-label-sm text-light-on-safe-container dark:text-dark-on-safe-container" data-design-text-token="label-sm">ARMED</span>
+              <a href="../settings_earthquake_center/code.html" aria-label="Configure Accident Sensor" class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sensor 2 -->
+          <div class="sensor-card h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">waves</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Earthquake Feed" class="sensor-toggle w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change active:scale-95">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Earthquake</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">USGS Live · 50 km</p>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="sensor-pill px-gutter-sm py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container font-label text-label-sm text-light-on-safe-container dark:text-dark-on-safe-container" data-design-text-token="label-sm">ARMED</span>
+              <a href="../settings_earthquake_center/code.html" aria-label="Open Earthquake Center" class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sensor 3 -->
+          <div class="sensor-card h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">record_voice_over</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Voice and Shake Trigger" class="sensor-toggle w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change active:scale-95">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Voice &amp; Shake</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Hands-free trigger</p>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="sensor-pill px-gutter-sm py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container font-label text-label-sm text-light-on-safe-container dark:text-dark-on-safe-container" data-design-text-token="label-sm">ARMED</span>
+              <a href="../settings_earthquake_center/code.html" aria-label="Configure Voice Trigger" class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Sensor 4 -->
+          <div class="sensor-card h-full rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">phonelink_lock</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Anti-Snatch Shield" class="sensor-toggle w-12 h-7 p-1 rounded-full bg-safe-emerald flex items-center justify-end shadow-inner transition-colors duration-state-change active:scale-95">
+                <span class="w-5 h-5 rounded-full bg-light-on-primary shadow-md flex items-center justify-center"><span class="toggle-dot w-2 h-2 rounded-full bg-safe-emerald"></span></span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong leading-snug" data-design-text-token="title-md">Anti-Snatch</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Jerk &amp; decoy lock</p>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="sensor-pill px-gutter-sm py-0.5 rounded-full bg-light-safe-container dark:bg-dark-safe-container font-label text-label-sm text-light-on-safe-container dark:text-dark-on-safe-container" data-design-text-token="label-sm">ARMED</span>
+              <a href="../anti_snatch_power_off_shield/code.html" aria-label="Open Anti-Snatch Shield" class="w-8 h-8 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center transition-transform duration-state-change active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Safety Pulse Feed -->
+      <section aria-label="Recent Safety Pulse" class="rounded-xl bg-light-surface-container dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-sm shadow-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-10 h-10 rounded-full bg-light-safe-container dark:bg-dark-safe-container text-safe-emerald inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+          </span>
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-light-on-surface-strong dark:text-dark-on-surface-strong truncate" data-design-text-token="title-md">All clear · Ping 12s ago</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Kohsar Police · 1.2 km</p>
+          </div>
+        </div>
+        <a href="../live_tracking_responder_map/code.html" class="shrink-0 min-h-[44px] px-gutter-md rounded-full bg-gradient-to-b from-brand-navy-mid to-brand-navy text-light-on-primary inline-flex items-center gap-1 font-label text-label-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_6px_14px_rgba(11,27,59,0.25)] transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">share_location</span>
+          <span>Share Trip</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Floating Rounded Pill Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] md:max-w-[480px] z-30 rounded-full bg-light-surface-container/95 dark:bg-dark-surface-container/95 px-gutter-sm py-1.5 shadow-[0_10px_30px_rgba(11,27,59,0.14)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.45)] grid grid-cols-5 gap-1">
+      <a href="../home_protection_dashboard/code.html" aria-current="page" class="min-h-[44px] rounded-full bg-brand-navy text-light-on-primary dark:bg-brand-navy-mid dark:text-dark-on-surface-strong flex flex-col items-center justify-center gap-0.5 shadow-sm">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../live_tracking_responder_map/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+      </a>
+      <a href="../emergency_contacts_medical_id/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Contacts</span>
+      </a>
+      <a href="../anti_snatch_power_off_shield/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">security</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Shield</span>
+      </a>
+      <a href="../settings_earthquake_center/code.html" class="min-h-[44px] rounded-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const armedCountText = document.getElementById('armed-count-text');
+
+      function applyTheme(mode) {
+        if (mode === 'dark') {
+          root.classList.add('dark');
+          if (themeIcon) themeIcon.textContent = 'light_mode';
+        } else {
+          root.classList.remove('dark');
+          if (themeIcon) themeIcon.textContent = 'dark_mode';
+        }
+      }
+
+      try {
+        const saved = localStorage.getItem('pulseshield-theme');
+        if (saved) applyTheme(saved);
+      } catch (e) {}
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const next = root.classList.contains('dark') ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem('pulseshield-theme', next); } catch (e) {}
+        });
+      }
+
+      const toggles = document.querySelectorAll('.sensor-toggle');
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const isChecked = btn.getAttribute('aria-checked') === 'true';
+          const card = btn.closest('.sensor-card');
+          const pill = card ? card.querySelector('.sensor-pill') : null;
+          const dot = btn.querySelector('.toggle-dot');
+          btn.setAttribute('aria-checked', String(!isChecked));
+          if (isChecked) {
+            btn.classList.remove('bg-safe-emerald', 'justify-end');
+            btn.classList.add('bg-light-outline-variant', 'dark:bg-dark-outline-variant', 'justify-start');
+            if (dot) {
+              dot.classList.remove('bg-safe-emerald');
+              dot.classList.add('bg-light-outline', 'dark:bg-dark-outline');
+            }
+            if (pill) {
+              pill.classList.remove('bg-light-safe-container', 'dark:bg-dark-safe-container', 'text-light-on-safe-container', 'dark:text-dark-on-safe-container');
+              pill.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+              pill.textContent = 'PAUSED';
+            }
+          } else {
+            btn.classList.add('bg-safe-emerald', 'justify-end');
+            btn.classList.remove('bg-light-outline-variant', 'dark:bg-dark-outline-variant', 'justify-start');
+            if (dot) {
+              dot.classList.add('bg-safe-emerald');
+              dot.classList.remove('bg-light-outline', 'dark:bg-dark-outline');
+            }
+            if (pill) {
+              pill.classList.add('bg-light-safe-container', 'dark:bg-dark-safe-container', 'text-light-on-safe-container', 'dark:text-dark-on-safe-container');
+              pill.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+              pill.textContent = 'ARMED';
+            }
+          }
+          if (armedCountText) {
+            const active = Array.from(toggles).filter(t => t.getAttribute('aria-checked') === 'true').length;
+            armedCountText.textContent = active + ' / 4 Armed';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+<script src="../app.js"></script>
+</body></html>
