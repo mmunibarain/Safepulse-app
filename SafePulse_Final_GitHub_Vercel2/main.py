@@ -1196,7 +1196,7 @@ APP_JS = r'''/* SafePulse - frontend <-> backend glue. Har page ye file load kar
   const D = { name: '', lat: null, lng: null, place: sessionStorage.getItem('sp-place') || '', batt: null, blood: '' };
   const tracked = [];
   (function collect() {
-    const re = /Islamabad|33\.7|Ayesha|84%|Kohsar|Blood: O\+/;
+  const re = /Islamabad|F-7\/2|33\.7|Ayesha|84%|Kohsar|Blood: O\+/;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) if (re.test(w.currentNode.nodeValue)) tracked.push([w.currentNode, w.currentNode.nodeValue]);
   })();
@@ -1205,6 +1205,7 @@ APP_JS = r'''/* SafePulse - frontend <-> backend glue. Har page ye file load kar
   const placeTxt = () => D.place || (D.lat == null ? 'Location dhoond rahe hain...' : 'Aap ki location');
   const RULES = [
     [/Sector F-7\/2, Islamabad/g, () => placeTxt()],
+    [/F-7\/2/g, () => placeTxt()],
     [/33\.7294° N, 73\.0931° E \(F-6 Markaz\)/g, () => coords() + ' (' + placeTxt() + ')'],
     [/33\.7(215|294)° N, 73\.0(433|931)° E/g, () => coords()],
     [/33\.72°N/g, () => D.lat == null ? '--' : Math.abs(D.lat).toFixed(2) + '°' + (D.lat >= 0 ? 'N' : 'S')],
