@@ -1432,21 +1432,51 @@ APP_JS = r'''/* SafePulse - frontend <-> backend glue. Har page ye file load kar
     render(); lookupPlace(D.lat, D.lng); showPill();
     if (onFix) onFix(p);
   }
-  function startWatch(high) {
-    if (!navigator.geolocation) { gpsMsg = 'Is browser mein location support nahi hai'; showPill(); return; }
-    if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-      gpsMsg = 'Live GPS ke liye HTTPS connection zaroori hai'; showPill(); return;
+
+async function fallbackIpLocation() {
+  if (D.lat != null) return;
+  try {
+    const r = await fetch('https://ipwho.is/', { signal: AbortSignal.timeout(6000) });
+    const j = await r.json();
+    if (j && j.success && j.latitude != null && j.longitude != null && D.lat == null) {
+      gpsMsg = ''; lastFixAt = Date.now(); lastAcc = 1500;
+      D.lat = j.latitude; D.lng = j.longitude;
+      D.place = [j.city, j.region, j.country].filter(Boolean).join(', ');
+      if (D.place) sessionStorage.setItem('sp-place', D.place);
+      api('/api/location', 'PUT', { lat: D.lat, lng: D.lng, accuracy_m: lastAcc, label: D.place || 'Approx IP location' }).catch(() => {});
+      render(); showPill();
     }
-    if (watchId != null) navigator.geolocation.clearWatch(watchId);
-    watchId = navigator.geolocation.watchPosition(onPos, (err) => {
-      if (err.code === 1) gpsMsg = 'Location band hai. Address bar ke lock icon > Location > Allow karein, phir yahan click karein';
-      else if (high) { startWatch(false); return; }  // high accuracy na mile to normal accuracy
-      else gpsMsg = err.code === 3 ? 'Location mein der lag rahi hai, dobara koshish ho rahi hai…' : 'Location nahi mil rahi (phone/laptop ki location on karein)';
-      showPill();
-    }, { enableHighAccuracy: high, maximumAge: high ? 0 : 30000, timeout: high ? 15000 : 30000 });
+  } catch (e) {}
+}
+function startWatch(high) {
+  if (!navigator.geolocation) {
+    gpsMsg = 'Browser GPS support nahi hai — approx location dhoond rahe hain…';
+    showPill(); fallbackIpLocation(); return;
   }
-  pill.addEventListener('click', () => { gpsMsg = ''; lastFixAt = null; startWatch(true); showPill(); });
-  startWatch(true);
+  if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    gpsMsg = 'Live GPS ke liye HTTPS zaroori hai'; showPill(); return;
+  }
+  if (high && D.lat == null) {
+    navigator.geolocation.getCurrentPosition(onPos, () => fallbackIpLocation(), {
+      enableHighAccuracy: false, maximumAge: 60000, timeout: 6000
+    });
+  }
+  if (watchId != null) navigator.geolocation.clearWatch(watchId);
+  watchId = navigator.geolocation.watchPosition(onPos, (err) => {
+    if (err.code === 1) {
+      gpsMsg = 'Location permission band hai. Address bar lock icon > Location > Allow karein, phir click karein';
+      showPill();
+    } else if (high) {
+      startWatch(false);
+    } else {
+      gpsMsg = err.code === 3 ? 'GPS signal slow hai — approx location use ho rahi hai' : 'Device GPS off hai — approx location use ho rahi hai';
+      showPill(); fallbackIpLocation();
+    }
+  }, { enableHighAccuracy: high, maximumAge: high ? 0 : 60000, timeout: high ? 12000 : 20000 });
+}
+pill.addEventListener('click', () => { gpsMsg = ''; lastFixAt = null; startWatch(true); showPill(); });
+startWatch(true);
+  
   window.addEventListener('pagehide', () => {
     if (watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(watchId);
   });
