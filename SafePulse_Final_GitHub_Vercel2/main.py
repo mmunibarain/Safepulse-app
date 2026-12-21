@@ -130,7 +130,7 @@ def valid_phone(p):
     local = digits[2:] if digits.startswith("92") else digits
     if any(seq in local for seq in FAKE_SEQ):
         return False
-    # Enforce valid Pakistan mobile prefixes (+92 30x - +92 35x)
+    # Enforce valid Pakistan mobile prefixes (+92 30x - +92 37x, including Onic 0370)
     if digits.startswith("92"):
         return bool(re.fullmatch(r"923[0-7]\d{8}", digits))
     return True
@@ -1196,7 +1196,7 @@ APP_JS = r'''/* SafePulse - frontend <-> backend glue. Har page ye file load kar
   const D = { name: '', lat: null, lng: null, place: sessionStorage.getItem('sp-place') || '', batt: null, blood: '' };
   const tracked = [];
   (function collect() {
-  const re = /Islamabad|F-7\/2|33\.7|Ayesha|84%|Kohsar|Blood: O\+/;
+    const re = /Islamabad|F-7\/2|33\.7|Ayesha|84%|Kohsar|Blood: O\+/;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) if (re.test(w.currentNode.nodeValue)) tracked.push([w.currentNode, w.currentNode.nodeValue]);
   })();
@@ -1287,7 +1287,7 @@ APP_JS = r'''/* SafePulse - frontend <-> backend glue. Har page ye file load kar
   };
 
   // <<pure>>
-  const THRESH = { Low: { acc: 45, snatch: 30, shake: 22, quake: 5.5 }, Balanced: { acc: 35, snatch: 22, shake: 18, quake: 4.5 }, High: { acc: 28, snatch: 18, shake: 14, quake: 4.0 } };
+  const THRESH = { Low: { acc: 45, snatch: 30, shake: 18, quake: 5.5 }, Balanced: { acc: 35, snatch: 22, shake: 14, quake: 4.5 }, High: { acc: 28, snatch: 18, shake: 10, quake: 4.0 } };
   function classifySpike(m, T, speedBefore) {
     if (m >= T.acc && (speedBefore >= 5 || m >= T.acc * 1.6)) return 'accident';
     if (m >= T.snatch) return 'jerk';
@@ -1433,51 +1433,51 @@ APP_JS = r'''/* SafePulse - frontend <-> backend glue. Har page ye file load kar
     render(); lookupPlace(D.lat, D.lng); showPill();
     if (onFix) onFix(p);
   }
-
-async function fallbackIpLocation() {
-  if (D.lat != null) return;
-  try {
-    const r = await fetch('https://ipwho.is/', { signal: AbortSignal.timeout(6000) });
-    const j = await r.json();
-    if (j && j.success && j.latitude != null && j.longitude != null && D.lat == null) {
-      gpsMsg = ''; lastFixAt = Date.now(); lastAcc = 1500;
-      D.lat = j.latitude; D.lng = j.longitude;
-      D.place = [j.city, j.region, j.country].filter(Boolean).join(', ');
-      if (D.place) sessionStorage.setItem('sp-place', D.place);
-      api('/api/location', 'PUT', { lat: D.lat, lng: D.lng, accuracy_m: lastAcc, label: D.place || 'Approx IP location' }).catch(() => {});
-      render(); showPill();
+  async function fallbackIpLocation() {
+    if (D.lat != null) return;
+    try {
+      const r = await fetch('https://ipwho.is/', { signal: AbortSignal.timeout(6000) });
+      const j = await r.json();
+      if (j && j.success && j.latitude != null && j.longitude != null && D.lat == null) {
+        gpsMsg = ''; lastFixAt = Date.now(); lastAcc = 1500;
+        D.lat = j.latitude; D.lng = j.longitude;
+        D.place = [j.city, j.region, j.country].filter(Boolean).join(', ');
+        if (D.place) sessionStorage.setItem('sp-place', D.place);
+        api('/api/location', 'PUT', { lat: D.lat, lng: D.lng, accuracy_m: lastAcc, label: D.place || 'Approx IP location' }).catch(() => {});
+        render(); showPill();
+      }
+    } catch (e) {}
+  }
+  function startWatch(high) {
+    if (!navigator.geolocation) {
+      gpsMsg = 'Browser GPS support nahi hai — approx location dhoond rahe hain…';
+      showPill(); fallbackIpLocation(); return;
     }
-  } catch (e) {}
-}
-function startWatch(high) {
-  if (!navigator.geolocation) {
-    gpsMsg = 'Browser GPS support nahi hai — approx location dhoond rahe hain…';
-    showPill(); fallbackIpLocation(); return;
-  }
-  if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
-    gpsMsg = 'Live GPS ke liye HTTPS zaroori hai'; showPill(); return;
-  }
-  if (high && D.lat == null) {
-    navigator.geolocation.getCurrentPosition(onPos, () => fallbackIpLocation(), {
-      enableHighAccuracy: false, maximumAge: 60000, timeout: 6000
-    });
-  }
-  if (watchId != null) navigator.geolocation.clearWatch(watchId);
-  watchId = navigator.geolocation.watchPosition(onPos, (err) => {
-    if (err.code === 1) {
-      gpsMsg = 'Location permission band hai. Address bar lock icon > Location > Allow karein, phir click karein';
-      showPill();
-    } else if (high) {
-      startWatch(false);
-    } else {
-      gpsMsg = err.code === 3 ? 'GPS signal slow hai — approx location use ho rahi hai' : 'Device GPS off hai — approx location use ho rahi hai';
-      showPill(); fallbackIpLocation();
+    if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      gpsMsg = 'Live GPS ke liye HTTPS zaroori hai'; showPill(); return;
     }
-  }, { enableHighAccuracy: high, maximumAge: high ? 0 : 60000, timeout: high ? 12000 : 20000 });
-}
-pill.addEventListener('click', () => { gpsMsg = ''; lastFixAt = null; startWatch(true); showPill(); });
-startWatch(true);
-  
+    // 1) Fast coarse fix so location shows immediately in ~1 second (especially on laptops/indoors)
+    if (high && D.lat == null) {
+      navigator.geolocation.getCurrentPosition(onPos, () => fallbackIpLocation(), {
+        enableHighAccuracy: false, maximumAge: 60000, timeout: 6000
+      });
+    }
+    // 2) Continuous live GPS watch (upgrades accuracy as soon as satellites lock)
+    if (watchId != null) navigator.geolocation.clearWatch(watchId);
+    watchId = navigator.geolocation.watchPosition(onPos, (err) => {
+      if (err.code === 1) {
+        gpsMsg = 'Location permission band hai. Address bar lock icon > Location > Allow karein, phir click karein';
+        showPill();
+      } else if (high) {
+        startWatch(false);
+      } else {
+        gpsMsg = err.code === 3 ? 'GPS signal slow hai — approx location use ho rahi hai' : 'Device GPS off hai — approx location use ho rahi hai';
+        showPill(); fallbackIpLocation();
+      }
+    }, { enableHighAccuracy: high, maximumAge: high ? 0 : 60000, timeout: high ? 12000 : 20000 });
+  }
+  pill.addEventListener('click', () => { gpsMsg = ''; lastFixAt = null; startWatch(true); showPill(); });
+  startWatch(true);
   window.addEventListener('pagehide', () => {
     if (watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(watchId);
   });
@@ -1533,26 +1533,36 @@ startWatch(true);
     let lastSpike = 0, pending = null, prevG = null, shakeTimes = [], lastShakeAt = 0;
     window.__spLive = { accel: 0, gForce: 0, shakes: 0, lastEvent: 'Idle' };
     function onMotion(e) {
-      const g = e.accelerationIncludingGravity; if (!g) return;
-      const m = Math.hypot(g.x || 0, g.y || 0, g.z || 0), now = Date.now();
-      const delta = prevG ? Math.hypot((g.x || 0) - prevG.x, (g.y || 0) - prevG.y, (g.z || 0) - prevG.z) : 0;
-      prevG = { x: g.x || 0, y: g.y || 0, z: g.z || 0 };
+      const g = e.accelerationIncludingGravity;
+      const lin = e.acceleration;
+      if (!g && !lin) return;
+      const m = g ? Math.hypot(g.x || 0, g.y || 0, g.z || 0) : Math.hypot(lin.x || 0, lin.y || 0, lin.z || 0);
+      const linMag = (lin && (lin.x != null || lin.y != null || lin.z != null))
+        ? Math.hypot(lin.x || 0, lin.y || 0, lin.z || 0) : 0;
+      const now = Date.now();
+      const delta = (g && prevG) ? Math.hypot((g.x || 0) - prevG.x, (g.y || 0) - prevG.y, (g.z || 0) - prevG.z) : 0;
+      if (g) prevG = { x: g.x || 0, y: g.y || 0, z: g.z || 0 };
+      const shakePower = Math.max(linMag, delta);
       const T = THRESH[cfg.sens] || THRESH.Balanced;
       window.__spLive.accel = Math.round(m * 10) / 10;
       window.__spLive.gForce = Math.round((m / 9.81) * 10) / 10;
 
-      // 1) 3x SHAKE-TO-SOS LOGIC
-      if (cfg.sensors.voice_shake && delta >= T.shake && now - lastShakeAt > 350) {
+      // 1) 3x SHAKE-TO-SOS LOGIC (uses linear accel + gravity delta for reliable phone detection)
+      const voiceShakeOn = cfg.sensors.voice_shake !== false;
+      if (voiceShakeOn && shakePower >= T.shake && now - lastShakeAt > 300) {
         lastShakeAt = now;
-        shakeTimes = shakeTimes.filter((t) => now - t < 2600);
+        shakeTimes = shakeTimes.filter((t) => now - t < 3000);
         shakeTimes.push(now);
         window.__spLive.shakes = shakeTimes.length;
         window.__spLive.lastEvent = 'Shake ' + shakeTimes.length + '/3';
-        if (shakeTimes.length >= 3) {
+        if (navigator.vibrate) try { navigator.vibrate(60); } catch (err) {}
+        if (shakeTimes.length < 3) {
+          toast('Shake detected (' + shakeTimes.length + '/3) — keep shaking for SOS');
+        } else {
           shakeTimes = [];
           window.__spLive.shakes = 0;
           lastSpike = now;
-          toast('3x Shake detected! SOS start ho raha hai…');
+          toast('3x Shake confirmed! SOS starting…');
           fire('sos', 'shake_3x', false);
           return;
         }
@@ -1588,14 +1598,90 @@ startWatch(true);
         }, 6000);
       }
     }
-    if (typeof DeviceMotionEvent !== 'undefined') {
-      if (typeof DeviceMotionEvent.requestPermission === 'function') {  // iPhone: ek baar tap zaroori
-        const once = async () => {
-          document.removeEventListener('click', once, true);
-          try { if ((await DeviceMotionEvent.requestPermission()) === 'granted') window.addEventListener('devicemotion', onMotion); } catch (e) {}
+    let motionAttached = false;
+    async function enableMotion() {
+      if (typeof DeviceMotionEvent === 'undefined') { return false; }
+      if (typeof DeviceMotionEvent.requestPermission === 'function') {
+        try {
+          const perm = await DeviceMotionEvent.requestPermission();
+          if (perm !== 'granted') { toast('Motion permission allow karein (Shake/Accident/Snatch ke liye)'); return false; }
+        } catch (e) { return false; }
+      }
+      if (!motionAttached) { window.addEventListener('devicemotion', onMotion); motionAttached = true; }
+      return true;
+    }
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') {
+      window.addEventListener('devicemotion', onMotion); motionAttached = true;
+    }
+
+    // ---------- REAL VOICE TRIGGER (Web Speech API: "help me" / "helps me" / "bachao" / "sos") ----------
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const VOICE_WORDS = /\b(help\s*me|helps\s*me|help|bachao|save\s*me|emergency|s\s*o\s*s)\b/i;
+    let rec = null, voiceOn = false, voiceRestartTimer = null;
+    const setVoiceUI = (txt, active) => {
+      const lab = $('#voice-trigger-label'), pillEl = $('#voice-trigger-pill');
+      if (lab) lab.textContent = txt;
+      if (pillEl) pillEl.style.borderColor = active ? '#16a34a' : '';
+    };
+    function startVoice() {
+      if (!SR) {
+        setVoiceUI('Shake 3x active (Voice needs Chrome/Edge)', false);
+        toast('Is browser mein live voice recognition support nahi hai — Chrome ya Edge use karein');
+        return false;
+      }
+      if (voiceOn) return true;
+      voiceOn = true;
+      store.set('sp-voice-on', '1');
+      if (!rec) {
+        rec = new SR();
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.lang = 'en-US';
+        rec.onstart = () => setVoiceUI('Listening… say "Help Me" or Shake 3x', true);
+        rec.onresult = (ev) => {
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const tr = (ev.results[i][0] && ev.results[i][0].transcript) || '';
+            window.__spLive.lastEvent = 'Heard: ' + tr.trim().slice(-24);
+            if (VOICE_WORDS.test(tr) && cfg.sensors.voice_shake !== false) {
+              toast('Voice trigger heard ("' + tr.trim() + '")! SOS starting…');
+              stopVoice();
+              fire('sos', 'voice_help_me', false);
+              return;
+            }
+          }
         };
-        document.addEventListener('click', once, true);
-      } else window.addEventListener('devicemotion', onMotion);
+        rec.onerror = (ev) => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            voiceOn = false; store.del('sp-voice-on');
+            setVoiceUI('Mic blocked — tap to allow "Help Me"', false);
+            toast('Microphone permission allow karein voice trigger ke liye');
+          }
+        };
+        rec.onend = () => {
+          if (voiceOn && !QUIET) {
+            clearTimeout(voiceRestartTimer);
+            voiceRestartTimer = setTimeout(() => { try { rec.start(); } catch (e) {} }, 400);
+          }
+        };
+      }
+      try { rec.start(); setVoiceUI('Listening… say "Help Me" or Shake 3x', true); } catch (e) {}
+      return true;
+    }
+    function stopVoice() {
+      voiceOn = false;
+      clearTimeout(voiceRestartTimer);
+      store.del('sp-voice-on');
+      try { if (rec) rec.stop(); } catch (e) {}
+      setVoiceUI('Tap to enable "Help Me" or Shake 3x', false);
+    }
+    window.__spEnableSensors = async () => {
+      await enableMotion();
+      if (voiceOn) { stopVoice(); toast('Voice listener paused'); }
+      else { startVoice(); toast('Voice "Help Me" + 3x Shake active!'); }
+    };
+    window.__spVoiceActive = () => voiceOn;
+    if (store.get('sp-voice-on') === '1' && cfg.sensors.voice_shake !== false) {
+      setTimeout(() => { if (!voiceOn) startVoice(); }, 800);
     }
 
     async function checkQuakes() {
@@ -1641,9 +1727,27 @@ startWatch(true);
     }
     const sos = $('#sos-trigger-btn');
     if (sos) sos.addEventListener('click', (e) => { e.preventDefault(); startAlert(); });
+    const vPill = $('#voice-trigger-pill');
+    if (vPill) {
+      vPill.style.cursor = 'pointer';
+      vPill.setAttribute('role', 'button');
+      vPill.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (window.__spEnableSensors) window.__spEnableSensors();
+      });
+    }
+    const updateArmed = () => {
+      const cnt = $$('.sensor-toggle').filter((b) => b.getAttribute('aria-checked') === 'true').length;
+      const lbl = $('#armed-count-text');
+      if (lbl) lbl.textContent = cnt + ' / 4 Armed';
+    };
     syncToggles($$('.sensor-toggle'), ['accident', 'earthquake', 'voice_shake', 'anti_snatch'],
-      () => api('/api/dashboard').then((d) => d.sensors),
-      (k, v) => api('/api/sensors/' + k + '?enabled=' + v, 'PUT'));
+      () => api('/api/dashboard').then((d) => { setTimeout(updateArmed, 50); return d.sensors; }),
+      (k, v) => api('/api/sensors/' + k + '?enabled=' + v, 'PUT').then((r) => {
+        cfg.sensors[k] = v;
+        setTimeout(updateArmed, 50);
+        return r;
+      }));
   }
 
   // ---------- COUNTDOWN (local clock + siren) ----------
@@ -1819,8 +1923,23 @@ startWatch(true);
       api('/api/emergency-pin').then((s) => { pinInput.placeholder = s.set ? 'PIN set hai (naya likhein to badal jayega)' : '4–6 ankon ka PIN set karein'; }).catch(() => {});
     }
     if (savePin && pinInput) savePin.addEventListener('click', async () => {
-      try { await api('/api/emergency-pin', 'PUT', { pin: pinInput.value.trim() }); pinInput.value = ''; }
-      catch (e) { alert(e.message); }
+      try {
+        await api('/api/emergency-pin', 'PUT', { pin: pinInput.value.trim() });
+        pinInput.value = '';
+        toast('Emergency PIN saved!');
+      } catch (e) { alert(e.message); }
+    });
+    const testDecoyBtn = $('#test-decoy-btn');
+    if (testDecoyBtn) testDecoyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.setItem('sp-decoy-preview', '1');
+      decoy.show();
+    });
+    const exitDecoyBtn = $('#exit-decoy-btn');
+    if (exitDecoyBtn) exitDecoyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      sessionStorage.removeItem('sp-decoy-preview');
+      decoy.hide();
     });
   }
 
@@ -1841,6 +1960,7 @@ startWatch(true);
       '<div id="sp-lab-stats" style="font-size:11px;color:#cbd5e1;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 8px;margin-bottom:8px">G-force: 0.0G · Shakes: 0/3 · Ready</div>' +
       '<div style="display:grid;gap:6px">' +
       '<button type="button" id="sp-t-siren" style="padding:8px 10px;border-radius:999px;border:0;background:#2563eb;color:#fff;font-weight:600;cursor:pointer">🔊 Test Siren Audio</button>' +
+      '<button type="button" id="sp-t-voice" style="padding:8px 10px;border-radius:999px;border:0;background:#7c3aed;color:#fff;font-weight:600;cursor:pointer">🎤 Start Voice "Help Me"</button>' +
       '<button type="button" id="sp-t-shake" style="padding:8px 10px;border-radius:999px;border:0;background:#16a34a;color:#fff;font-weight:600;cursor:pointer">📳 Simulate 3x Shake SOS</button>' +
       '<button type="button" id="sp-t-acc" style="padding:8px 10px;border-radius:999px;border:0;background:#dc2626;color:#fff;font-weight:600;cursor:pointer">🚗 Simulate Accident Impact</button>' +
       '<button type="button" id="sp-t-snatch" style="padding:8px 10px;border-radius:999px;border:0;background:#ea580c;color:#fff;font-weight:600;cursor:pointer">🏃 Simulate Snatch Alert</button>' +
@@ -1851,6 +1971,13 @@ startWatch(true);
     document.body.appendChild(panel);
     fab.onclick = () => { panel.hidden = !panel.hidden; };
     $('#sp-lab-close', panel).onclick = () => { panel.hidden = true; };
+    const voiceBtn = $('#sp-t-voice', panel);
+    if (voiceBtn) voiceBtn.onclick = async () => {
+      if (window.__spEnableSensors) {
+        await window.__spEnableSensors();
+        voiceBtn.textContent = (window.__spVoiceActive && window.__spVoiceActive()) ? '⏹ Stop Voice Listener' : '🎤 Start Voice "Help Me"';
+      } else { toast('Open Home or Shield screen to enable live voice'); }
+    };
     const sirenBtn = $('#sp-t-siren', panel);
     sirenBtn.onclick = () => {
       if (siren.isRunning()) { siren.stop(); sirenBtn.textContent = '🔊 Test Siren Audio'; sirenBtn.style.background = '#2563eb'; }
@@ -1928,7 +2055,7 @@ TRACK_HTML = r'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SafePulse - Live Location</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   html,body{margin:0;height:100%;font-family:system-ui,Arial,sans-serif}
   #bar{position:absolute;top:0;left:0;right:0;z-index:1000;background:#fff;padding:10px 14px;
@@ -1951,7 +2078,7 @@ TRACK_HTML = r'''<!DOCTYPE html>
   <a class="btn" id="gmaps" target="_blank" rel="noopener">Open in Google Maps</a>
 </div>
 <div id="map"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const qs = new URLSearchParams(location.search);
 const id = qs.get('id') || location.pathname.split('/').pop();
